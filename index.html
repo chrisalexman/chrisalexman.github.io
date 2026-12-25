@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chris Alexman</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+  <nav>
+    <a href="/" class="name">chris alexman</a>
+    <div class="links">
+      <!-- <a href="#blog">blog</a>
+      <span>·</span> -->
+      <a href="https://github.com/chrisalexman">github</a>
+      <span>·</span>
+      <a href="https://linkedin.com/in/christopher-alexman">linkedin</a>
+    </div>
+  </nav>
+
+  <main>
+    <h1>hey, <span class="crt" id="name">chris</span> here</h1>
+    <p>senior software test engineer @ <a href="https://www.minimed.com/en-us/products/minimed-flex-system" target="_blank" rel="noopener">MiniMed</a> · based in 📍 Los Angeles</p>
+
+    <section id="projects">
+      <h2>projects</h2>
+
+      <div class="cards">
+        <a href="projects/mini-tv.html" class="card">
+          <h3>Mini TV</h3>
+          <p>description ..</p>
+          <div class="tags">
+            <span class="tag">python</span>
+            <span class="tag">pcb design</span>
+            <span class="tag">radio</span>
+          </div>
+        </a>
+
+        <a href="#" class="card">
+          <h3>todo ..</h3>
+          <p>description ..</p>
+          <div class="tags">
+            <span class="tag">one</span>
+            <span class="tag">two</span>
+            <span class="tag">three</span>
+          </div>
+        </a>
+
+        <a href="#" class="card">
+          <h3>todo ..</h3>
+          <p>description ..</p>
+          <div class="tags">
+            <span class="tag">one</span>
+            <span class="tag">two</span>
+            <span class="tag">three</span>
+          </div>
+        </a>
+
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const el = document.getElementById("name");
+    const text = el.textContent;
+    const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    function type() {
+      let i = 0;
+      const timer = setInterval(() => {
+        i++;
+        el.textContent = text.slice(0, i);
+        if (i === text.length) clearInterval(timer);
+      }, 150);
+    }
+
+    if (!reduceMotion) {
+      el.textContent = "";
+      el.style.minWidth = `calc(${text.length + 1}ch + 0.15em)`;
+      setTimeout(type, 2000);
+    }
+  </script>
+
+</body>
+</html>
