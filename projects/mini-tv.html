@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mini Futurama TV</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <nav>
+    <a href="../index.html" class="brand">← home</a>
+    <div class="links">
+      <a href="https://github.com/chrisalexman">github</a>
+      <span>·</span>
+      <a href="https://linkedin.com/in/christopher-alexman">linkedin</a>
+    </div>
+  </nav>
+
+  <main class="project">
+    <h1>Miniature Futurama TV</h1>
+    <p class="summary">A miniature 3D-printed TV that plays Futurama episodes at random.</p>
+
+    <div class="tags">
+      <span class="tag">raspberry pi zero</span>
+      <span class="tag">3d printing</span>
+      <span class="tag">pcb design</span>
+      <span class="tag">python</span>
+      <span class="tag">vlc</span>
+    </div>
+
+    <p class="meta">
+      <a href="https://github.com/chrisalexman/futurama-tv">source code</a>
+    </p>
+
+    <figure>
+      <img src="../img/mini-tv/complete.png" alt="The finished miniature TV, painted and assembled">
+    </figure>
+
+    <h2>Overview</h2>
+    <p>
+      This is a remix of the
+      <a href="https://www.reddit.com/r/3Dprinting/comments/p9lasb/i_designed_and_printed_a_working_simpsons_tv/">Simpsons TV project</a>
+      by <a href="https://github.com/buba447/simpsonstv">buba447</a>
+      (see the original <a href="https://withrow.io/simpsons-tv-build-guide-waveshare">build guide</a>).
+      I added a custom PCB and swapped the Simpsons for Futurama.
+    </p>
+
+    <blockquote>
+      Good news, everyone!
+      <cite>- Professor Farnsworth</cite>
+    </blockquote>
+
+    <figure>
+      <img src="../img/mini-tv/demo.gif" alt="The TV playing a Futurama episode">
+      <figcaption>It plays episodes at random, and pushing the knob on the front turns the screen on and off.</figcaption>
+    </figure>
+
+    <h2>Changes from the original</h2>
+    <ul>
+      <li>omxplayer is deprecated on the Raspberry Pi, so I replaced it with VLC</li>
+      <li>wrote a shell script that runs the two Python files in parallel</li>
+      <li>replaced systemd with an autostart entry, so the scripts run on boot after the GUI loads</li>
+      <li>added a PCB for cleaner wiring</li>
+    </ul>
+
+    <h2>Schematic</h2>
+    <p>
+      I designed the schematic in <a href="https://easyeda.com/">EasyEDA</a>, which I'd used before and which makes ordering boards from
+      <a href="https://jlcpcb.com/">JLCPCB</a> easy. Next time I'd use <a href="https://www.kicad.org/">KiCad</a> to learn a different tool.
+    </p>
+
+    <figure>
+      <img src="../img/mini-tv/schematic.png" alt="Circuit schematic with the power supply, Pi Zero, LED, button and speaker sections">
+    </figure>
+
+    <ul>
+      <li><strong>Rechargeable 5V power supply.</strong> A switch cuts power between the Pi Zero and the battery.</li>
+      <li><strong>Raspberry Pi Zero.</strong> The main computer, which talks to every other part over GPIO.</li>
+      <li><strong>Low battery LED.</strong> Warns that the battery needs charging.</li>
+      <li><strong>Change channel button.</strong> Tells VLC to go to the next episode.</li>
+      <li><strong>Adjustable speaker.</strong> A front-mounted knob on a potentiometer sets the volume.</li>
+    </ul>
+
+    <h2>Printed circuit board</h2>
+    <p>The PCB was also designed in EasyEDA and ordered from JLCPCB.</p>
+
+    <figure>
+      <img src="../img/mini-tv/pcb-front.png" alt="Front of the PCB with labelled parts">
+      <figcaption>Front: power supply, low battery LED, channel button, speaker circuit, and spare 5V, GND and GPIO pins.</figcaption>
+    </figure>
+
+    <figure>
+      <img src="../img/mini-tv/pcb-back.png" alt="Back of the PCB with the Raspberry Pi Zero footprint">
+      <figcaption>Back: the Raspberry Pi Zero.</figcaption>
+    </figure>
+
+    <h2>Build</h2>
+    <p>
+      I printed the <a href="https://www.thingiverse.com/thing:4943159">body files</a> on an Ender 5 in a dark filament so the white primer
+      would show clearly, then painted them with acrylics to match the show. The bare-bones build, without the battery and audio parts,
+      comes to roughly $130. The full parts list and setup steps are in the
+      <a href="https://github.com/chrisalexman/futurama-tv">README</a>.
+    </p>
+
+    <figure>
+      <img src="../img/mini-tv/parts.png" alt="Primed and painted TV body, front, VCR, knobs and antenna ends">
+      <figcaption>The painted body, front, top VCR, knobs and antenna ends.</figcaption>
+    </figure>
+
+    <figure>
+      <img src="../img/mini-tv/assembled.png" alt="The TV assembled, before the electronics go inside">
+      <figcaption>Assembled, before the electronics go in.</figcaption>
+    </figure>
+
+    <h2>What didn't make it</h2>
+    <p>I had a short deadline and had to cut three features:</p>
+    <ul>
+      <li><strong>Battery power.</strong> The battery and charger couldn't fit alongside the custom PCB and speaker, so it runs from the wall adapter.</li>
+      <li><strong>Change channel.</strong> I couldn't find a reliable way for <code>player.py</code> to play videos and skip to the next one at the same time.</li>
+      <li><strong>Audio.</strong> The Pi Zero's audio comes from its PWM GPIO pins, and I couldn't get VLC to output through them.</li>
+    </ul>
+
+    <h2>More photos</h2>
+    <figure>
+      <img src="../img/mini-tv/in-dev.png" alt="The TV during development">
+      <figcaption>In development</figcaption>
+    </figure>
+    <figure>
+      <img src="../img/mini-tv/intro-screen.png" alt="The intro playing on the screen">
+      <figcaption>Intro playing</figcaption>
+    </figure>
+    <figure>
+      <img src="../img/mini-tv/screen-off.png" alt="The TV with the screen off">
+      <figcaption>Screen off</figcaption>
+    </figure>
+
+    <h2>A bug worth keeping</h2>
+    <figure>
+      <img src="../img/mini-tv/vlc-command-line.gif" alt="A terminal window running VLC and playing Space Pilot 3000 in a window">
+      <figcaption>Episode 1, Space Pilot 3000, playing in a terminal window.</figcaption>
+    </figure>
+    <p>This is what happened when I ran VLC in the terminal without telling it which display to use. Specifying the display fixed it:</p>
+    <pre><code>vlc --x11-display :0 &lt;path_to_videos&gt; -f --random</code></pre>
+  </main>
+</body>
+</html>
